@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kişisel Web Sayfası | Hobilerim</title>
+  <link rel="stylesheet" href="styles.css">
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  >
+</head>
+<body>
+  <header class="hero">
+    <h1>Hobilerim</h1>
+    <p>Futbol oynamak, futbol izlemek, gezmek, kitap okumak ve film izlemek</p>
+  </header>
+
+  <nav class="menu">
+    <a href="index.html">Ana Sayfa</a>
+    <a href="hakkimda.html">Hakkımda</a>
+    <a href="hobilerim.html" aria-current="page">Hobilerim</a>
+    <a href="iletisim.html">İletişim</a>
+  </nav>
+
+  <main class="container">
+    <section class="card reveal">
+      <h2>Günlük Yaşamımda Hobilerim</h2>
+      <p>
+        Yoğun ders temposu içinde hobilerime zaman ayırmak benim için hem dinlendirici
+        hem de motive edici oluyor. Takım ruhunu yaşatan futbol, yeni yerler görmeyi
+        sağlayan geziler ve zihni geliştiren okuma alışkanlığı, hayatımın dengeli
+        ilerlemesine katkı sağlıyor.
+      </p>
+      <ul>
+        <li>Futbol oynamak: Enerji atmak ve ekip çalışmasını güçlendirmek</li>
+        <li>Futbol izlemek: Oyunu farklı taktiklerle değerlendirmek</li>
+        <li>Gezmek: İstanbul'un farklı semtlerini ve tarihî noktalarını keşfetmek</li>
+        <li>Kitap okumak: Farklı bakış açıları kazanmak</li>
+        <li>Film izlemek: Hem eğlenmek hem de görsel anlatımı incelemek</li>
+      </ul>
+    </section>
+
+    <section class="card reveal delay-1">
+      <h2>Hobilerimin Bana Katkısı</h2>
+      <p>
+        Hobilerim sayesinde planlı olmayı, zamanı verimli kullanmayı ve yeni şeyler
+        öğrenmeye açık kalmayı sürdürüyorum. Özellikle gezi ve gözlem alışkanlığım,
+        harita mühendisliği eğitimimde mekânı yorumlama becerimi güçlendiriyor.
+      </p>
+    </section>
+
+    <section class="card reveal delay-2">
+      <h2>İstanbul Konumları</h2>
+      <div id="map" style="height:400px;"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>&copy; 2026 Metin Çelik</small>
+  </footer>
+
+  <!-- Leaflet JS önce yüklensin -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <!-- Harita scripti -->
+  <script>
+    var map = L.map('map').setView([41.015, 28.97], 12);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    L.marker([41.0179, 28.9700]).addTo(map)
+        .bindPopup("Eminönü");
+
+    L.marker([40.9919, 29.0270]).addTo(map)
+        .bindPopup("Kadıköy");
+
+    L.marker([41.0214, 29.0150]).addTo(map)
+        .bindPopup("Üsküdar");
+  </script>
+
+</body>
+</html>
